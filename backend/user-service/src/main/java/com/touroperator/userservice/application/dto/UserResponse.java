@@ -8,4 +8,4 @@ public record UserResponse(
         Role role,
         boolean active
 ) {
-}пш
+}
