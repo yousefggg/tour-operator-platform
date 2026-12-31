@@ -1,0 +1,5 @@
+CREATE DATABASE accounts;
+CREATE DATABASE inventory;
+CREATE DATABASE requests;
+CREATE DATABASE support;
+CREATE DATABASE delivery;
