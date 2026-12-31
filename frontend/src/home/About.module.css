@@ -1,0 +1,175 @@
+.about {
+  width: 100%;
+  min-height: 900px;
+
+  position: relative;
+  background-color: #ffffff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow: hidden;
+}
+
+/* Векторные фоны */
+.vectorLeft {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+.vectorRight {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+}
+
+/* Основной контейнер */
+.container {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1400px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Grid с карточками */
+.grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 560px);
+  grid-template-rows: repeat(2, 220px);
+
+  gap: 200px 120px;
+
+  justify-content: center;
+  align-content: center;
+}
+
+/* Центральный круг */
+.centerCircle {
+  position: absolute;
+
+  width: 340px;
+  height: 340px;
+
+  background-color: #ffffff;
+  border-radius: 50%;
+  border: 2px solid #E0E0E0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 4;
+
+  box-shadow:
+    0 0 0 15px #ffffff,
+    0 0 0 17px #E0E0E0;
+}
+
+.centerTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 32px;
+  color: #000000;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* Карточки */
+.card {
+  width: 100%;
+  height: 100%;
+
+  background-color: #222831;
+  border-radius: 50px;
+
+  padding: 35px 45px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cardTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 24px;
+  color: #ffffff;
+  margin-bottom: 15px;
+}
+
+.cardText {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.5;
+}
+/* ==========================================================================
+   АДАПТИВНАЯ ВЕРСИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (до 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .about {
+    min-height: auto;
+    padding: 50px 0;
+  }
+
+  /* Скрываем боковые декоративные фоны, чтобы не ломали ширину экрана */
+  .vectorLeft,
+  .vectorRight {
+    display: none;
+  }
+
+  .container {
+    padding: 0 16px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* 1. ПОЛНОСТЬЮ СКРЫВАЕМ ЦЕНТРАЛЬНЫЙ КРУГ НА МОБИЛКЕ */
+  .centerCircle {
+    display: none !important;
+  }
+
+  /* 2. ТРАНСФОРМИРУЕМ СЕТКУ В ОДНУ СЛЕДУЮЩУЮ ДРУГ ЗА ДРУГОМ КОЛОНКУ */
+  .grid {
+    grid-template-columns: 1fr; /* Карточки встают во всю ширину */
+    grid-template-rows: auto;    /* Убираем жесткую десктопную высоту строк */
+    gap: 20px;                  /* Делаем аккуратные отступы между карточками */
+    width: 100%;
+    max-width: 480px;           /* Чтобы на больших телефонах карточки не были слишком растянутыми */
+  }
+
+  /* 3. СБРАСЫВАЕМ ДЕКСКОПНЫЕ ФИКСИРОВАННЫЕ РАЗМЕРЫ КАРТОЧЕК */
+  .card {
+    width: 100%;
+    height: auto;               /* Карточка сама подстраивается под высоту текста внутри */
+    border-radius: 24px;        /* Чуть более мягкие углы для мобильного интерфейса */
+    padding: 30px 24px;         /* Оптимальные внутренние поля */
+  }
+
+  .cardTitle {
+    font-size: 20px;            /* Делаем заголовки карточек чуть компактнее */
+    margin-bottom: 10px;
+  }
+
+  .cardText {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

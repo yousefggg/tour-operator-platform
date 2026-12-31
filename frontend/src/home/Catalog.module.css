@@ -1,0 +1,190 @@
+.catalog {
+  max-width: 1500px;
+  width: 100%;
+  margin: 100px auto;
+  display: flex;
+  gap: 30px;
+  font-family: 'Montserrat', sans-serif;
+  box-sizing: border-box;
+  padding: 0 20px;
+}
+
+/* Левая промо-карточка */
+.promoCard {
+  width: 480px;
+  height: 600px;
+  border-radius: 50px;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 60px 40px;
+  box-sizing: border-box;
+}
+
+.promoContent {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+.promoTitle {
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.promoDesc {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.promoBtn {
+  position: relative;
+  z-index: 2;
+  width: 400px;
+  height: 44px;
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+}
+
+.promoBtn:hover {
+  background: #D8D8D8;
+}
+
+.promoBtn:active {
+  background: #000;
+  color: #fff;
+}
+
+/* Правая сетка туров */
+.grid {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.tourCard {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.imageWrapper {
+  height: 230px;
+  position: relative;
+  border-radius: 35px;
+  overflow: hidden;
+}
+
+.tourImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ffffff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #000000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 10px 0 10px;
+}
+
+.tourName {
+  font-weight: 700;
+  font-size: 22px;
+  color: #1a1a1a;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 20px;
+  color: #0091EA;
+}
+/* ==========================================================================
+   АДАПТИВНАЯ ВЕРСИЯ ПОД МОБИЛЬНЫЕ УСТРОЙСТВА (до 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .catalog {
+    flex-direction: column; /* Перестраиваем контейнер в одну колонку */
+    margin: 60px auto;      /* Уменьшаем внешние отступы секции */
+    padding: 0 16px;
+    gap: 0;                 /* Обнуляем зазор, так как останется один элемент */
+  }
+
+  /* Полностью скрываем правую сетку и все карточки туров на смартфонах */
+  .grid {
+    display: none !important;
+  }
+
+  /* Адаптируем промо-карточку, теперь она одна главная на мобильном экране */
+  .promoCard {
+    width: 100%;            /* Растягиваем на всю ширину дисплея */
+    height: auto;           /* Высота подстраивается под контент */
+    min-height: 420px;      /* Задаем хорошую минимальную высоту */
+    border-radius: 24px;    /* Смягчаем углы для мобилки */
+    padding: 40px 20px;
+    justify-content: space-between; /* Текст уходит наверх, кнопка — вниз */
+  }
+
+  .promoContent {
+    margin-bottom: 0;
+    padding: 0;
+  }
+
+  .promoTitle {
+    font-size: 22px;        /* Компактный размер заголовка для iPhone */
+    margin-bottom: 12px;
+  }
+
+  .promoDesc {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  /* Кнопка действия */
+  .promoBtn {
+    width: 100%;
+    max-width: 320px;       /* Зажимаем максимальную ширину по центру */
+    height: 48px;           /* Удобный размер под палец */
+    font-size: 15px;
+    border-radius: 10px;
+    margin-top: 40px;       /* Фиксированный отступ от текста */
+  }
+}
