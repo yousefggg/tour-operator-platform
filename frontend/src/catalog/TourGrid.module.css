@@ -1,0 +1,79 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1500px;
+  width: 100%;
+
+  /* ОТСТУП ОТ ФИЛЬТРОВ: */
+  margin: 80px auto 0 auto;
+
+  padding: 0 20px;
+  box-sizing: border-box;
+
+  /* Убедись, что высота автоматическая */
+  height: auto;
+}
+/* Стили для сообщения, если туры не найдены */
+.emptyGrid {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 100px 0;
+  font-family: 'Montserrat', sans-serif;
+  color: #666;
+}
+/* ==========================================================================
+   АДАПТИВНАЯ ВЕРСИЯ ДЛЯ СЕТКИ И КАРТОЧЕК ТУРОВ
+   ========================================================================== */
+
+/* 1. СРЕДНИЕ ЭКРАНЫ / ПЛАНШЕТЫ (до 1024px) */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr); /* Перестраиваем в 2 колонки на планшетах */
+    gap: 24px;
+    margin-top: 50px; /* Снижаем верхний отступ от фильтров */
+  }
+}
+
+/* 2. СМАРТФОНЫ И МОБИЛЬНЫЕ УСТРОЙСТВА (до 768px) */
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: 1fr; /* На телефонах строгий вертикальный ряд — 1 колонка */
+    gap: 20px;
+    margin-top: 40px;
+    padding: 0 16px; /* Чуть поджимаем боковые поля страницы */
+  }
+
+  /* Адаптируем обертку изображения внутри карточки */
+  .imageWrapper {
+    height: 200px; /* Немного уменьшаем высоту картинки, чтобы карточка не была огромной */
+    border-radius: 20px; /* Делаем углы помягче под мобильный интерфейс */
+  }
+
+  .badge {
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  /* Блок с названием и ценой */
+  .info {
+    padding: 12px 4px 0 4px; /* Оптимизируем отступы */
+  }
+
+  .tourName {
+    font-size: 18px; /* Уменьшаем шрифт, чтобы длинные названия не ломали строку */
+    line-height: 1.3;
+  }
+
+  .price {
+    font-size: 18px;
+  }
+
+  /* Сообщение «Ничего не найдено» */
+  .emptyGrid {
+    padding: 60px 0;
+    font-size: 15px;
+  }
+}

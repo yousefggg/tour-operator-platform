@@ -1,0 +1,170 @@
+/* --- Контейнер фильтров --- */
+.filterContainer {
+  width: 1400px;
+  height: 150px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  padding: 0 40px;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.filterLabel, .filterLabelInvisible {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #666;
+}
+
+.filterLabelInvisible {
+  visibility: hidden;
+}
+
+/* --- Выпадающие списки (Dropdown) --- */
+.dropdownWrapper {
+  position: relative;
+  width: 250px;
+  height: 50px;
+}
+
+.dropdownHeader {
+  width: 100%;
+  height: 100%;
+  background: #2A2F36;
+  color: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  cursor: pointer;
+  font-family: 'Montserrat', sans-serif;
+  transition: background 0.2s;
+}
+
+.dropdownHeader:hover {
+  background: #1a1e24;
+}
+
+.arrowUp {
+  transform: rotate(180deg);
+  transition: transform 0.2s;
+}
+
+.dropdownList {
+  position: absolute;
+  top: 55px;
+  left: 0;
+  width: 100%;
+  background: #2A2F36;
+  border-radius: 10px;
+  z-index: 100;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.dropdownItem {
+  padding: 12px 20px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Montserrat', sans-serif;
+  color: #fff;
+  font-size: 14px;
+}
+
+.dropdownItem:hover {
+  background: #fff;
+  color: #2A2F36;
+}
+
+.dropdownItem:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* --- Кнопка сброса --- */
+.resetBtn {
+  width: 250px;
+  height: 50px;
+  background: #2A2F36;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.resetBtn:hover {
+  background: #1a1e24;
+}
+/* ==========================================================================
+   АДАПТИВНАЯ ВЕРСИЯ ДЛЯ КАТАЛОГА: БЛОК ФИЛЬТРОВ (до 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* Переводим панель из строки 1400px в гибкую вертикальную колонку */
+  .filterContainer {
+    width: 100%;
+    height: auto;          /* Высота теперь зависит от количества фильтров */
+    flex-direction: column;
+    gap: 16px;             /* Отступы между группами фильтров */
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .filterGroup {
+    width: 100%;           /* Растягиваем каждый фильтр на всю ширину экрана */
+    gap: 6px;
+  }
+
+  /* Полностью скрываем невидимый label, чтобы он не создавал пустой отступ на мобилке */
+  .filterLabelInvisible {
+    display: none;
+  }
+
+  .filterLabel {
+    font-size: 13px;
+    padding-left: 4px;     /* Небольшой сдвиг для красоты выравнивания */
+  }
+
+  /* Выпадающие списки делаем адаптивными */
+  .dropdownWrapper {
+    width: 100%;
+    height: 46px;          /* Удобная высота селекта для мобильного тапа */
+  }
+
+  .dropdownHeader {
+    font-size: 14px;
+    padding: 0 16px;
+    border-radius: 8px;
+  }
+
+  .dropdownList {
+    top: 50px;             /* Сдвигаем раскрывающийся список под новый размер хедера */
+    border-radius: 8px;
+  }
+
+  .dropdownItem {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+
+  /* Кнопка сброса фильтров */
+  .resetBtn {
+    width: 100%;           /* Кнопка занимает всю ширину в самом низу панели */
+    height: 46px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-top: 8px;       /* Визуально отделяем кнопку сброса от селектов */
+  }
+}

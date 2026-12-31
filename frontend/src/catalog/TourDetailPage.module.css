@@ -1,0 +1,343 @@
+.pageWrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Inter', sans-serif;
+  background-color: #fcfcfc;
+}
+
+.pageTitle {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+/* Главный контейнер-карточка в стиле макета */
+.detailCard {
+  display: flex;
+  background: #ffffff;
+  border: 1px solid #cccccc;
+  border-radius: 40px; /* Сильное закругление по макету */
+  padding: 40px;
+  gap: 40px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+/* Левая часть */
+.leftColumn {
+  flex: 0 0 320px;
+  display: flex;
+  flex-direction: column;
+}
+
+.imageContainer {
+  position: relative;
+  width: 320px;
+  height: 320px;
+}
+
+.tourImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 30px; /* Скругление картинки */
+}
+
+.countryBadge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.95);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.priceRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+.bottomTitle {
+  font-size: 18px;
+  font-weight: 500;
+  color: #333;
+}
+
+.priceValue {
+  font-size: 20px;
+  font-weight: 600;
+  color: #111;
+}
+
+/* Правая часть */
+.rightColumn {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.mainTitle {
+  font-size: 36px;
+  font-weight: 400;
+  margin: 0 0 15px 0;
+  color: #111;
+}
+
+.metaRow {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 25px;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+}
+
+.icon {
+  font-size: 16px;
+}
+
+.metaLabel {
+  color: #666;
+}
+
+.metaValue {
+  font-weight: 500;
+  color: #111;
+}
+
+.sectionBlock {
+  margin-bottom: 25px;
+}
+
+.sectionBlock h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  color: #222;
+}
+
+.descriptionText {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #555;
+  margin: 0;
+}
+
+.includesList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.includesItem {
+  font-size: 14px;
+  color: #444;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.4;
+}
+
+.checkIcon {
+  color: #555;
+  font-weight: bold;
+}
+
+/* Кнопки в правом нижнем углу */
+.actionsRow {
+  margin-top: auto;
+  align-self: flex-end;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.bookBtn {
+  background-color: #2c3036; /* Цвет темной графитовой кнопки по макету */
+  color: #ffffff;
+  border: none;
+  padding: 14px 32px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bookBtn:hover {
+  background-color: #1a1c1f;
+}
+
+.exitBtn {
+  background: none;
+  border: none;
+  color: #2c3036;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  transition: transform 0.2s ease;
+}
+
+.exitBtn:hover {
+  transform: translateX(3px);
+}
+
+.centerContainer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.errorText {
+  color: #e74c3c;
+  margin-bottom: 20px;
+}
+/* ==========================================================================
+   АДАПТИВНАЯ ВЕРСИЯ ДЛЯ ДЕТАЛЬНОЙ СТРАНИЦЫ ТУРА (до 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 20px 12px;
+  }
+
+  .pageTitle {
+    font-size: 22px;
+    margin-bottom: 24px;
+  }
+
+  /* 1. СБРАСЫВАЕМ ДВУХКОЛОНОЧНЫЙ ФЛЕКС */
+  .detailCard {
+    flex-direction: column; /* Выстраиваем левую и правую колонки вертикально */
+    padding: 16px;          /* Ужимаем гигантские внутренние отступы */
+    gap: 24px;
+    border-radius: 24px;    /* Делаем скругление карточки чуть мягче */
+  }
+
+  /* 2. АДАПТИРУЕМ ЛЕВУЮ КОЛОНКУ (КАРТИНКА И ЦЕНА) */
+  .leftColumn {
+    flex: none;
+    width: 100%;            /* Теперь колонка занимает всю ширину */
+    max-width: 100%;
+  }
+
+  .imageContainer {
+    width: 100%;            /* Картинка растягивается по ширине экрана */
+    height: 260px;          /* Оптимальная высота для мобильного дисплея */
+  }
+
+  .tourImage {
+    border-radius: 16px;
+  }
+
+  .countryBadge {
+    top: 12px;
+    right: 12px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+
+  .priceRow {
+    margin-top: 16px;
+    padding: 0 4px;
+  }
+
+  .bottomTitle {
+    font-size: 16px;
+  }
+
+  .priceValue {
+    font-size: 18px;
+  }
+
+  /* 3. АДАПТИРУЕМ ПРАВУЮ КОЛОНКУ (ИНФОРМАЦИЯ И КНОПКИ) */
+  .rightColumn {
+    width: 100%;
+  }
+
+  .mainTitle {
+    font-size: 24px;        /* Крупный десктопный заголовок уменьшаем под мобилки */
+    margin-bottom: 12px;
+  }
+
+  /* Мета-параметры (сложность, длительность) */
+  .metaRow {
+    flex-direction: column; /* Параметры встают друг под друга */
+    gap: 10px;
+    margin-bottom: 20px;
+    background-color: #f9f9f9; /* Оборачиваем в аккуратную плашечку */
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .metaItem {
+    font-size: 13px;
+  }
+
+  .sectionBlock {
+    margin-bottom: 20px;
+  }
+
+  .sectionBlock h3 {
+    font-size: 16px;
+  }
+
+  .descriptionText,
+  .includesItem {
+    font-size: 13px;
+  }
+
+  /* 4. ПЕРЕСТРАИВАЕМ КНОПКИ ДЕЙСТВИЙ */
+  .actionsRow {
+    margin-top: 20px;
+    align-self: stretch;    /* Растягиваем блок кнопок на всю ширину */
+    flex-direction: column-reverse; /* Кнопка «Назад» пойдет под кнопку «Забронировать» */
+    gap: 12px;
+  }
+
+  .bookBtn {
+    width: 100%;            /* Главная кнопка на всю ширину — удобно кликать */
+    height: 48px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    border-radius: 10px;
+  }
+
+  .exitBtn {
+    width: 100%;
+    padding: 8px 0;
+    font-size: 14px;
+  }
+
+  .exitBtn:hover {
+    transform: none;        /* Отключаем десктопный сдвиг вбок */
+  }
+
+  .centerContainer {
+    min-height: 250px;
+  }
+}

@@ -1,0 +1,71 @@
+.pageWrapper {
+  display: flex;
+  flex-direction: column;
+  /* КРИТИЧНО: используем min-height, а не height */
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  /* Убедись, что нет overflow: hidden */
+}
+
+.tourGridSection {
+  /* Этот блок заберет всё свободное место и прижмет футер вниз */
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.paginationSection {
+  /* Отступ от последней карточки */
+  margin-top: 50px;
+  /* Отступ от самого низа страницы (белой секции) */
+  padding-bottom: 100px;
+  flex-shrink: 0;
+}
+.backgroundVector {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.title {
+  margin-top: 150px;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 48px;
+  color: #000;
+  text-transform: uppercase;
+}
+
+.filterSection {
+  display: flex;
+  justify-content: center;
+  margin-top: 50px;
+}
+/* ==========================================================================
+   АДАПТИВНАЯ ВЕРСИЯ ДЛЯ КАТАЛОГА: СТРАНИЦА И ШАПКА (до 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .title {
+    margin-top: 80px;      /* Снижаем огромный отступ сверху на мобилках */
+    font-size: 28px;       /* Уменьшаем размер главного заголовка */
+    padding: 0 16px;
+  }
+
+  .filterSection {
+    margin-top: 24px;      /* Прижимаем фильтры ближе к заголовку */
+    padding: 0 12px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .paginationSection {
+    margin-top: 30px;      /* Делаем отступ от сетки туров компактнее */
+    padding-bottom: 50px;  /* Уменьшаем нижний паддинг до футера */
+  }
+}
