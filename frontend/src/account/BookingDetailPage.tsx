@@ -141,7 +141,7 @@ const BookingDetailPage: React.FC = () => {
       </div>
 
       {/* БЛОК 3: Билет */}
-      <div className={styles.ticket}>
+      {booking.status === 'approved' && <div className={styles.ticket}>
         <div className={styles.ticketHeader}>
           <h2>Билет</h2>
           <span className={styles.ticketStatus}>Электронный билет</span>
@@ -163,7 +163,7 @@ const BookingDetailPage: React.FC = () => {
             <p>Предъявите этот код при посещении</p>
           </div>
         </div>
-      </div>
+      </div>}
     </div>
   );
 };

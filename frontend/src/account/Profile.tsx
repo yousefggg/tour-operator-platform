@@ -22,7 +22,7 @@ interface Booking {
 
 const Profile: React.FC = () => {
 
-const { user } = useAuth();
+const { user, login } = useAuth();
 
 const [activeTab, setActiveTab] = useState<'bookings' | 'settings'>('bookings');
 
@@ -56,6 +56,17 @@ const navigate = useNavigate();
   };
 
   if (!user) return <div className={styles.loading}>Загрузка профиля...</div>;
+
+  const handleProfile = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const fields = new FormData(e.currentTarget);
+    const data = {login:String(fields.get('login')).trim(),email:String(fields.get('email')).trim().toLowerCase()};
+    try {
+      await authService.updateProfile(data);
+      login(localStorage.getItem('token')!, data);
+      alert('Данные сохранены');
+    } catch {alert('Проверьте имя и почту. Этот адрес может быть уже занят.');}
+  };
 
   const handleChangePassword = async () => {
     if (!oldPassword || !newPassword || !confirmPassword) {
@@ -199,11 +210,11 @@ const navigate = useNavigate();
           <div className={styles.settingsBlock}>
             <h2>Настройки профиля</h2>
             <div className={styles.settingsGrid}>
-              <div className={styles.leftFields}>
-                <div className={styles.formGroup}><label>Логин</label><input type="text" defaultValue={user.login} readOnly /></div>
-                <div className={styles.formGroup}><label>Почта</label><input type="email" defaultValue={user.email} readOnly /></div>
-                <div className={styles.formGroup}><label>Телефон</label><input type="text" placeholder="+8 952 365 12 47" /></div>
-              </div>
+              <form className={styles.leftFields} onSubmit={handleProfile}>
+                <div className={styles.formGroup}><label>Логин</label><input type="text" name="login" defaultValue={user.login} required /></div>
+                <div className={styles.formGroup}><label>Почта</label><input type="email" name="email" defaultValue={user.email} required /></div>
+                <button className={styles.submitBtn} type="submit">Сохранить данные</button>
+              </form>
 
               <div className={styles.rightFields}>
                 <div className={styles.formGroup}>
@@ -220,7 +231,7 @@ const navigate = useNavigate();
                 </div>
               </div>
             </div>
-            <button className={styles.submitBtn} onClick={handleChangePassword}>Подтвердить</button>
+            <button className={styles.submitBtn} onClick={handleChangePassword}>Сменить пароль</button>
           </div>
         )}
       </div>
