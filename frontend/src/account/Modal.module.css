@@ -1,0 +1,198 @@
+/* ==========================================================================
+   ОСНОВНАЯ ДЕСКТОПНАЯ ВЕРСИЯ (КОМПАКТНАЯ)
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal {
+  width: 440px;            /* Уменьшили ширину с 600px до аккуратных 440px */
+  height: auto;            /* Убрали жесткие 680px, теперь высота подстраивается автоматически */
+  background: #fff;
+  border-radius: 24px;     /* Уменьшили радиус с 50px до аккуратных 24px */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.header {
+  display: flex;
+  width: 100%;
+  height: 54px;            /* Слегка уменьшили высоту шапки */
+}
+
+.tab {
+  flex: 1;                 /* Табы делят пространство поровну */
+  height: 100%;
+  border: none;
+  font-size: 15px;         /* Чуть аккуратнее шрифт */
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.2s, color 0.2s;
+}
+
+.activeTab {
+  background: #fff;
+  color: #000;
+}
+
+.inactiveTab {
+  background: #1a1a1a;     /* Мягкий черный вместо чистого #000 */
+  color: #fff;
+}
+
+.body,
+.bodyAdmin {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 45px 30px 40px 30px; /* Слегка увеличили верхний паддинг (было 40px) */
+}
+
+.adminIcon {
+  position: absolute;
+  top: 12px;       /* Подняли выше к шапке (было 15px) */
+  right: 20px;     /* Сдвинули ближе к правому краю (было 30px) */
+  width: 30px;     /* Сделали еще на пару пикселей компактнее */
+  height: 30px;
+  cursor: pointer;
+  z-index: 5;      /* Гарантируем, что кнопка кликабельна и не перекрывается */
+}
+
+/* Форма и поля ввода */
+.inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  margin-top: 15px; /* Добавили верхний маргин, чтобы отодвинуть форму от иконки админа */
+}
+
+.input {
+  width: 100%;             /* Инпут адаптируется под ширину контентной зоны */
+  height: 50px;            /* Уменьшили высоту с 66px до стандартных 50px */
+  border: 1px solid #ccc;  /* Заменили грубый черный на мягкий серый бордюр */
+  border-radius: 10px;
+  padding: 0 18px;
+  font-size: 14px;
+  outline: none;
+  color: #000;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: #0B8DEA;   /* Подсветка при фокусе в цвет основной кнопки */
+}
+
+.input::placeholder {
+  color: #999;
+}
+
+/* Кнопка отправки */
+.submitBtn {
+  margin-top: 30px;        /* Срезали отступ со 116px до аккуратных 30px */
+  width: 100%;             /* Кнопка подгоняется под размер инпутов */
+  height: 50px;            /* Высота в тон инпутам (была 66px) */
+  background: #0B8DEA;
+  border: none;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submitBtn:hover {
+  background: #09578E;
+}
+
+.submitBtn:active {
+  background: #2A2F36;
+}
+
+.btnText {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* Кнопка закрытия */
+.exitIcon {
+  position: absolute;
+  right: 20px;
+  top: 15px;               /* Позиционируем аккуратно в верхнем углу контента */
+  width: 28px;             /* Уменьшили с 40px до 28px */
+  height: 28px;
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.2s ease-in-out;
+}
+
+.exitIcon:hover {
+  transform: scale(1.15);
+}
+
+.exitIcon:active {
+  transform: scale(0.95);
+}
+
+/* ==========================================================================
+   АДАПТИВНАЯ МОБИЛЬНАЯ ВЕРСИЯ (до 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .overlay {
+    padding: 12px;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 360px;       /* Мобильная модалка стала еще изящнее */
+    border-radius: 16px;
+  }
+
+  .body,
+  .bodyAdmin {
+    padding: 30px 20px;
+  }
+
+  /* Скрываем иконку админа по твоему запросу */
+  .adminIcon {
+    display: none !important;
+  }
+
+  .inputs {
+    gap: 14px;
+  }
+
+  .input,
+  .submitBtn {
+    height: 46px;           /* Оптимальный мобильный размер */
+  }
+
+  .exitIcon {
+    right: 16px;
+    top: 12px;
+    width: 24px;
+    height: 24px;
+  }
+}
