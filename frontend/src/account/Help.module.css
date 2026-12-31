@@ -1,535 +1,147 @@
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-/* Главный контейнер страницы (на скриншоте идет на фоне волнообразных линий) */
-.pageWrapper {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 40px 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  color: #333333;
-}
-
-/* Секция заголовка */
 .headerSection {
-  text-align: center;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
-
-.mainTitle {
-  font-size: 36px;
-  font-weight: 700;
-  margin: 0 0 12px 0;
-  color: #000000;
-}
-
 .mainSubtitle {
-  font-size: 16px;
-  color: #666666;
-  margin: 0;
+  margin-top: 12px;
 }
-
-/* Двухсекционный контейнер (Чат + FAQ) */
 .contentContainer {
-  display: table;
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 30px 0; /* Отступ между колонками */
+  display: flex;
+  gap: 26px;
+  align-items: flex-start;
 }
-
-/* ==========================================================================
-   ЛЕВАЯ ЧАСТЬ: ОКНО ЧАТА
-   ========================================================================== */
+.chatSection,
+.faqSection {
+  flex: 1;
+  min-width: 0;
+}
 .chatSection {
-  display: table-cell;
-  width: 55%;
-  vertical-align: top;
-  background-color: #ffffff;
-  border: 1px solid #cccccc;
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: white;
 }
-
-/* Шапка чата (Тёмная плашка) */
 .chatHeader {
-  background-color: #2c313a; /* Тёмно-серый цвет с макета */
-  padding: 16px 24px;
-  display: block;
+  padding: 18px 22px;
+  background: #10263b;
+  color: white;
+  border-radius: 17px 17px 0 0;
 }
-
-.avatar {
-  width: 40px;
-  height: 40px;
-  background-color: #4a515c;
-  background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80'); /* Имитация фото консультанта */
-  background-size: cover;
-  background-position: center;
-  border-radius: 50%;
-  float: left;
-  margin-right: 12px;
-}
-
-.operatorInfo {
-  height: 40px;
-  display: table-cell;
-  vertical-align: middle;
-}
-
 .operatorName {
-  color: #ffffff;
-  font-weight: 500;
-  font-size: 15px;
+  font-weight: 700;
 }
-
-/* Рабочая зона с сообщениями */
 .messagesBox {
-  height: 450px;
+  height: min(52dvh, 520px);
   overflow-y: auto;
-  padding: 24px;
-  background-color: #ffffff;
+  padding: 16px;
+  background: var(--bg);
 }
-
-/* Строка сообщения */
 .messageRow {
-  display: block;
-  margin-bottom: 20px;
-  clear: both;
+  display: flex;
+  margin-bottom: 12px;
 }
-
-/* Аватарка оператора возле бабла */
-.msgAvatar {
-  width: 36px;
-  height: 36px;
-  background-color: #eee;
-  background-image: url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80');
-  background-size: cover;
-  border-radius: 50%;
-  float: left;
-  margin-right: 8px;
-  margin-top: 4px;
-}
-
-/* Иконка пользователя справа от бабла */
-.userIconPlaceholder {
-  width: 36px;
-  height: 36px;
-  border: 2px solid #2c313a;
-  border-radius: 50%;
-  float: right;
-  margin-left: 8px;
-  margin-top: 4px;
-  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%232c313a"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5-4-8-4z"/></svg>');
-  background-size: 70%;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
 .messageBubbleContainer {
-  max-width: 70%;
+  max-width: 85%;
 }
-
-.opRow .messageBubbleContainer {
-  float: left;
+.myRow {
+  justify-content: flex-end;
 }
-
-.myRow .messageBubbleContainer {
-  float: right;
-}
-
-/* Баблы текста */
 .bubble {
-  padding: 14px 20px;
-  font-size: 14px;
-  line-height: 1.4;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: var(--ice);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
-
-/* Стиль бабла оператора (как на макете — белый с рамкой) */
-.opBubble {
-  background-color: #ffffff;
-  color: #000000;
-  border: 1px solid #a6a6a6;
-  border-radius: 18px 18px 18px 4px;
+.myBubble,
+.sendBtn {
+  background: var(--blue);
+  color: white;
 }
-
-/* Стиль бабла юзера (ярко-синий) */
-.myBubble {
-  background-color: #108ee9; /* Точный синий цвет с макета */
-  color: #ffffff;
-  border-radius: 18px 18px 4px 18px;
-}
-
-/* Время отправки */
 .msgTime {
   display: block;
+  color: var(--muted);
   font-size: 11px;
-  color: #999999;
-  margin-top: 4px;
+  margin: 4px 8px;
 }
-
-.opRow .msgTime {
-  text-align: left;
-  padding-left: 4px;
-}
-
 .myRow .msgTime {
   text-align: right;
-  padding-right: 4px;
 }
-/* ==========================================================================
-   ИСПРАВЛЕННЫЙ ФУТЕР ЧАТА (Flexbox логика)
-   ========================================================================== */
 .chatFooter {
   display: flex;
   align-items: center;
-  gap: 12px; /* Фиксированный отступ между всеми элементами */
-  padding: 16px 24px;
-  border-top: 1px solid #eeeeee;
-  background-color: #ffffff;
+  padding: 12px;
+  gap: 7px;
 }
-
-/* Общий стиль для круглых кнопок-иконок (Файл и Смайлик) */
+.sendBtn,
 .iconBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  background-color: #ffffff;
-  border: 1px solid #a6a6a6; /* Тонкий аккуратный бордер */
   border-radius: 50%;
-  font-size: 18px;
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.2s ease;
-  flex-shrink: 0; /* Чтобы кнопка не сжималась */
-}
-
-.iconBtn:hover {
-  border-color: #000000;
-  background-color: #f5f5f5;
-}
-
-/* Поле ввода */
-.chatInput {
-  flex-grow: 1; /* Занимает всё доступное пространство между кнопками */
-  height: 40px;
-  border: 1px solid #cccccc;
-  border-radius: 20px;
-  padding: 0 20px;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-}
-
-.chatInput:focus {
-  border-color: #108ee9;
-}
-
-/* Кнопка отправки сообщения */
-.sendBtn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
   width: 40px;
   height: 40px;
-  background-color: #ffffff;
-  border: 1px solid #2c313a; /* Четкий темный бордер */
-  border-radius: 50%;
-  color: #2c313a;
-  font-size: 18px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  flex-shrink: 0; /* Защита от сжатия */
-  padding: 0;
+  flex-shrink: 0;
 }
-
-.sendBtn:hover {
-  background-color: #2c313a;
-  color: #ffffff;
+.chatInput {
+  font-size: 15px;
 }
-/* ==========================================================================
-   ПРАВАЯ ЧАСТЬ: FAQ И КОНТАКТЫ
-   ========================================================================= */
-.faqSection {
-  display: table-cell;
-  width: 45%;
-  vertical-align: top;
-  background-color: #ffffff;
-  border: 1px solid #cccccc;
-  border-radius: 24px;
-  padding: 30px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+.emojiWrapper {
+  position: relative;
 }
-
-.faqTitle {
+.emojiPicker {
+  position: absolute;
+  bottom: 50px;
+  left: 0;
+  background: white;
+  box-shadow: 0 6px 25px #23364e20;
+  padding: 12px;
+  border-radius: 14px;
+  width: 210px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.emojiItem {
   font-size: 22px;
-  font-weight: 600;
-  margin: 0 0 24px 0;
-  color: #000000;
-}
-
-/* Аккордеон */
-.accordion {
-  margin-bottom: 40px;
-}
-
-.accordionItem {
-  border: 1px solid #000000; /* Черные аккуратные рамки как на макете */
-  border-radius: 20px;
-  margin-bottom: 14px;
-  overflow: hidden;
-}
-
-.accordionHeader {
-  padding: 14px 20px;
-  font-size: 14px;
-  font-weight: 500;
+  text-align: center;
   cursor: pointer;
-  background-color: #ffffff;
-  user-select: none;
 }
-
+.faqTitle {
+  font-size: 26px;
+}
+.accordionItem {
+  border-bottom: 1px solid var(--line);
+}
+.accordionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 0;
+  cursor: pointer;
+  gap: 14px;
+}
 .arrow {
-  float: right;
-  font-size: 10px;
-  margin-top: 4px;
-  transition: transform 0.2s;
-  color: #000000;
+  font-size: 11px;
 }
-
 .arrowOpen {
   transform: rotate(180deg);
 }
-
 .accordionBody {
-  padding: 0 20px 14px 20px;
-  font-size: 13px;
-  color: #555555;
-  line-height: 1.5;
-  background-color: #ffffff;
+  padding-bottom: 18px;
+  color: var(--muted);
 }
-
-/* Голубая инфо-плашка поддержки */
-.supportCard {
-  background-color: #72bbee; /* Светло-голубой цвет с макета */
-  border-radius: 16px;
-  padding: 20px;
-  text-align: center;
-  color: #ffffff;
+:global(.compact) .chatHeader {
+  background: white;
+  color: var(--ink);
+  padding: 0 0 16px;
 }
-
-.supportCardTitle {
-  font-size: 16px;
-  font-weight: 600;
-  margin: 0 0 6px 0;
+:global(.compact) .chatSection {
+  border: none;
 }
-
-.supportCardText {
-  font-size: 12px;
-  margin: 0 0 14px 0;
-  opacity: 0.9;
+:global(.compact) .chatFooter {
+  padding: 10px 0 0;
 }
-
-.supportPhone {
-  font-size: 16px;
-  font-weight: 700;
-  margin: 0 0 6px 0;
-}
-
-.supportEmail {
-  font-size: 14px;
-  margin: 0;
-}
-/* Контейнер-обертка для относительного позиционирования поп-апа */
-.emojiWrapper {
-  position: relative;
-  display: inline-block;
-}
-
-/* Окно выбора эмодзи */
-.emojiPicker {
-  position: absolute;
-  bottom: 50px; /* Поднимаем окно НАД полем ввода */
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #ffffff;
-  border: 1px solid #cccccc;
-  border-radius: 12px;
-  padding: 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
-  display: grid;
-  grid-template-columns: repeat(4, 30px); /* Сетка 4 на 3 */
-  gap: 8px;
-  z-index: 100;
-}
-
-/* Элемент эмодзи */
-.emojiItem {
-  font-size: 20px;
-  cursor: pointer;
-  text-align: center;
-  user-select: none;
-  transition: transform 0.1s ease;
-}
-
-/* Эффект увеличения при наведении */
-.emojiItem:hover {
-  transform: scale(1.25);
-}
-/* ==========================================================================
-   АДАПТИВНАЯ ВЕРСИЯ ДЛЯ СТРАНИЦЫ ЧАТА И ПОДДЕРЖКИ (до 768px)
-   ========================================================================== */
-@media (max-width: 768px) {
-  .pageWrapper {
-    padding: 20px 12px; /* Ужимаем внешние отступы страницы */
-  }
-
-  .headerSection {
-    margin-bottom: 24px;
-  }
-
-  .mainTitle {
-    font-size: 26px; /* Уменьшаем заголовок, чтобы не переносился на 3 строки */
-  }
-
-  .mainSubtitle {
-    font-size: 14px;
-    line-height: 1.4;
-  }
-
-  /* 1. СБРАСЫВАЕМ ТАБЛИЧНУЮ СТРУКТУРУ КОНТЕЙНЕРА */
+@media (max-width: 800px) {
   .contentContainer {
-    display: flex;
-    flex-direction: column; /* Выстраиваем Чат и FAQ друг под другом */
-    gap: 32px;
-    border-spacing: 0;      /* Обнуляем табличные отступы */
-  }
-
-  /* 2. АДАПТИРУЕМ ЛЕВУЮ ЧАСТЬ (ОКНО ЧАТА) */
-  .chatSection {
-    display: flex;
     flex-direction: column;
-    width: 100%;            /* Чат занимает всю ширину экрана телефона */
-    max-width: 100%;
-    height: 520px;          /* Фиксируем высоту чата, чтобы им было удобно пользоваться */
   }
-
-  .chatHeader {
-    padding: 12px 16px;
-    display: flex;          /* Переводим на флексы вместо блоков */
-    align-items: center;
-  }
-
-  .avatar {
-    float: none;            /* Убираем флоат */
-    margin-right: 12px;
-    flex-shrink: 0;
-  }
-
-  .operatorInfo {
-    display: block;         /* Сбрасываем table-cell */
-    height: auto;
-  }
-
-  /* 3. ОЧИЩАЕМ ФЛОАТЫ ВНУТРИ СООБЩЕНИЙ */
-  .messagesBox {
-    padding: 16px 12px;
-  }
-
-  .messageRow {
-    display: flex;          /* Включаем флексы для выравнивания баблов */
-    align-items: flex-end;
-    gap: 8px;
-    margin-bottom: 16px;
-    clear: both;
-  }
-
-  /* Разносим входящие и исходящие по разным краям */
-  .opRow {
-    justify-content: flex-start;
-  }
-
-  .myRow {
-    justify-content: flex-end;
-  }
-
-  .msgAvatar,
-  .userIconPlaceholder {
-    float: none;            /* Убираем старый float */
-    margin: 0;
-    flex-shrink: 0;
-  }
-
-  .messageBubbleContainer {
-    max-width: 75%;         /* На мобилке даем тексту чуть больше пространства */
-  }
-
-  .bubble {
-    padding: 10px 14px;     /* Делаем баблы чуть компактнее */
-    font-size: 14px;
-  }
-
-  .opBubble {
-    border-radius: 16px 16px 16px 4px;
-  }
-
-  .myBubble {
-    border-radius: 16px 16px 4px 16px;
-  }
-
-  /* 4. КОРРЕКТИРУЕМ НИЖНЮЮ ПАНЕЛЬ И ПОП-АП СМОДЗИ */
-  .chatFooter {
-    padding: 12px 16px;
-    gap: 8px;               /* Ужимаем расстояние между элементами ввода */
-  }
-
-  .chatInput {
-    height: 42px;           /* Оптимальный размер инпута под палец */
-    font-size: 14px;
-    padding: 0 16px;
-  }
-
-  /* Позиционируем окно смайликов строго над кнопкой */
-  .emojiPicker {
-    bottom: 50px;
-    left: 0;
-    transform: none;        /* Отменяем десктопное центрирование */
-    grid-template-columns: repeat(4, 34px); /* Слегка увеличиваем тач-зону смайликов */
-    gap: 6px;
-  }
-
-  /* 5. АДАПТИРУЕМ ПРАВУЮ ЧАСТЬ (FAQ И КОНТАКТЫ) */
+  .chatSection,
   .faqSection {
-    display: block;         /* Сбрасываем table-cell */
     width: 100%;
-    max-width: 100%;
-    padding: 24px 16px;
-  }
-
-  .faqTitle {
-    font-size: 20px;
-    margin-bottom: 16px;
-    text-align: center;
-  }
-
-  .accordion {
-    margin-bottom: 24px;
-  }
-
-  .accordionHeader {
-    padding: 12px 16px;
-    font-size: 13px;        /* Чуть уменьшаем шрифт, чтобы вопросы не ломались */
-  }
-
-  .arrow {
-    margin-top: 2px;
-  }
-
-  .accordionBody {
-    padding: 0 16px 12px 16px;
-    font-size: 13px;
   }
 }

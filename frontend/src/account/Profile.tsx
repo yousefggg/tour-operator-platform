@@ -1,242 +1,158 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
 import { authService } from '../authService';
 import { tourService } from '../tourService';
-import styles from './Profile.module.css'
-import { useNavigate } from 'react-router-dom';
+import { Booking, Notice, money, status, dateText, I, useLoad } from '../ui';
 
-interface Booking {
-  id: string;
-  tour_id: string;
-  tour_title: string;
-  price: number;
-  status: string;
-  phone_number: string;
-  people_count: number;
-  booking_date: string;
-  notes: string;
-  medical_info: string;
-  payment_method: string;
-  created_at: string;
-}
-
-const Profile: React.FC = () => {
-
-const { user, login } = useAuth();
-
-const [activeTab, setActiveTab] = useState<'bookings' | 'settings'>('bookings');
-
-const [bookings, setBookings] = useState<Booking[]>([]);
-
-const [loading, setLoading] = useState(false);
-
-const [oldPassword, setOldPassword] = useState('');
-const [newPassword, setNewPassword] = useState('');
-
-const [confirmPassword, setConfirmPassword] = useState('');
-
-const navigate = useNavigate();
-
-  useEffect(() => {
-    if (activeTab === 'bookings') {
-      loadBookings();
-    }
-  }, [activeTab]);
-
-  const loadBookings = async () => {
-    try {
-      setLoading(true);
-      const data = await tourService.getUserBookings();
-      setBookings(data);
-    } catch (error: any) {
-      console.error('Ошибка загрузки бронирований:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  if (!user) return <div className={styles.loading}>Загрузка профиля...</div>;
-
-  const handleProfile = async (e: React.FormEvent<HTMLFormElement>) => {
+export default function Profile() {
+  const { user, login, logout } = useAuth();
+  const [tab, set] = useState(0),
+    [message, notify] = useState('');
+  const { data, error, retry } = useLoad<Booking[]>(() =>
+    tourService.getUserBookings(),
+  );
+  if (!user) return null;
+  async function save(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const fields = new FormData(e.currentTarget);
-    const data = {login:String(fields.get('login')).trim(),email:String(fields.get('email')).trim().toLowerCase()};
+    const el = e.currentTarget,
+      fields = new FormData(el),
+      token = localStorage.token;
+    notify('');
     try {
-      await authService.updateProfile(data);
-      login(localStorage.getItem('token')!, data);
-      alert('Данные сохранены');
-    } catch {alert('Проверьте имя и почту. Этот адрес может быть уже занят.');}
-  };
-
-  const handleChangePassword = async () => {
-    if (!oldPassword || !newPassword || !confirmPassword) {
-      alert('Пожалуйста, заполните все поля паролей');
-      return;
+      if (fields.has('login')) {
+        const next = {
+          login: String(fields.get('login')).trim(),
+          email: String(fields.get('email')).trim().toLowerCase(),
+        };
+        await authService.updateProfile(next);
+        login(localStorage.token, next);
+      } else {
+        if (fields.get('new') !== fields.get('repeat'))
+          throw Error('Пароли не совпадают');
+        await authService.changePassword(token, {
+          old_password: String(fields.get('old')),
+          new_password: String(fields.get('new')),
+        });
+        el.reset();
+      }
+      notify('Изменения сохранены');
+    } catch (err: any) {
+      notify(err.message);
     }
-
-    if (newPassword !== confirmPassword) {
-      alert('Новый пароль и повтор пароля не совпадают!');
-      return;
-    }
-
-    if (newPassword.length < 8) {
-      alert('Новый пароль должен быть не менее 8 символов');
-      return;
-    }
-
-    try {
-      const token = localStorage.getItem('token');
-      if (!token) throw new Error('Вы не авторизованы (токен не найден)');
-
-      await authService.changePassword(token, {
-        old_password: oldPassword,
-        new_password: newPassword
-      });
-
-      setOldPassword('');
-
-      alert('Пароль успешно изменен!');
-      setNewPassword('');
-      setConfirmPassword('');
-    } catch (error: any) {
-      alert(error.message || 'Ошибка при смене пароля');
-    }
-  };
-
-  const getStatusText = (status: string) => {
-    switch (status) {
-      case 'cancelled': return 'Отменено';
-      case 'processing': return 'Обрабатывается';
-      case 'pending': return 'Ожидает подтверждения';
-      case 'approved': return 'Подтверждено';
-      case 'rejected': return 'Отклонено';
-      default: return status;
-    }
-  };
-
-  const getPaymentMethodText = (method: string) => {
-    switch (method) {
-      case 'card': return 'Банковская карта';
-      case 'online': return 'СБП';
-      case 'cash': return 'Наличные';
-      default: return method;
-    }
-  };
-
+  }
   return (
-    <div className={styles.profileContainer}>
-      <div className={styles.leftPanel}>
-        <div className={styles.avatarWrapper}><div className={styles.avatarPlaceholder} /></div>
-        <h3 className={styles.userName}>{user.login}</h3>
-        <p className={styles.userEmail}>{user.email}</p>
-        <div className={styles.menuButtons}>
-          <button className={`${styles.menuBtn} ${activeTab === 'bookings' ? styles.active : ''}`} onClick={() => setActiveTab('bookings')}>Мои Бронирования</button>
-          <button className={`${styles.menuBtn} ${activeTab === 'settings' ? styles.active : ''}`} onClick={() => setActiveTab('settings')}>Настройки</button>
-        </div>
+    <div className="wrap page">
+      <div className="row heading">
+        <h1>{user.login}</h1>
+        <button className="outline" onClick={logout}>
+          Выйти
+        </button>
       </div>
-
-      <div className={styles.rightPanel}>
-        {activeTab === 'bookings' && (
-  <div className={styles.bookingsBlock}>
-    <h2>МОИ БРОНИРОВАНИЯ</h2>
-    {loading ? (
-      <div className={styles.placeholderCard}>Загрузка...</div>
-    ) : bookings.length === 0 ? (
-      <div className={styles.placeholderCard}>У вас пока нет бронирований</div>
-    ) : (
-      <div className={styles.bookingsList}>
-        {bookings.map((booking) => (
-          <div key={booking.id} className={styles.bookingCard}>
-            <div className={styles.bookingHeader}>
-              <h3>{booking.tour_title || 'Тур'}</h3>
-              <span className={`${styles.status} ${styles[booking.status]}`}>
-                {getStatusText(booking.status)}
-              </span>
-            </div>
-
-            <div className={styles.bookingBody}>
-              <div className={styles.bookingRow}>
-                <span className={styles.bookingLabel}>Дата тура</span>
-                <span className={styles.bookingValue}>{booking.booking_date}</span>
-              </div>
-              <div className={styles.bookingRow}>
-                <span className={styles.bookingLabel}>Количество человек</span>
-                <span className={styles.bookingValue}>{booking.people_count}</span>
-              </div>
-              <div className={styles.bookingRow}>
-                <span className={styles.bookingLabel}>Телефон</span>
-                <span className={styles.bookingValue}>{booking.phone_number}</span>
-              </div>
-              <div className={styles.bookingRow}>
-                <span className={styles.bookingLabel}>Способ оплаты</span>
-                <span className={styles.bookingValue}>{getPaymentMethodText(booking.payment_method)}</span>
-              </div>
-              {booking.notes && (
-                <div className={styles.bookingRow}>
-                  <span className={styles.bookingLabel}>Пожелания</span>
-                  <span className={styles.bookingValue}>{booking.notes}</span>
-                </div>
-              )}
-              {booking.medical_info && (
-                <div className={styles.bookingRow}>
-                  <span className={styles.bookingLabel}>Мед. информация</span>
-                  <span className={styles.bookingValue}>{booking.medical_info}</span>
-                </div>
-              )}
-              <div className={styles.bookingRow}>
-                <span className={styles.bookingLabel}>Дата бронирования</span>
-                <span className={styles.bookingValue}>
-                  {new Date(booking.created_at).toLocaleDateString('ru-RU')}
-                </span>
-              </div>
-            </div>
-
-            <div className={styles.bookingFooter}>
-              <p className={styles.price}>{(booking.price || 0) * booking.people_count} ₽</p>
-             <button
-                className={styles.detailsBtn}
-                onClick={() => navigate(`/profile/bookings/${booking.id}`)}
-              >
-                Подробнее
-              </button>
-            </div>
-          </div>
+      <div className="tabs">
+        {['Мои поездки', 'История', 'Настройки'].map((n, i) => (
+          <button key={i} aria-pressed={i === tab} onClick={() => set(i)}>
+            {n}
+          </button>
         ))}
+        <Link to="/catalog?saved=1">Избранное</Link>
       </div>
-    )}
-  </div>
-)}
-        {activeTab === 'settings' && (
-          <div className={styles.settingsBlock}>
-            <h2>Настройки профиля</h2>
-            <div className={styles.settingsGrid}>
-              <form className={styles.leftFields} onSubmit={handleProfile}>
-                <div className={styles.formGroup}><label>Логин</label><input type="text" name="login" defaultValue={user.login} required /></div>
-                <div className={styles.formGroup}><label>Почта</label><input type="email" name="email" defaultValue={user.email} required /></div>
-                <button className={styles.submitBtn} type="submit">Сохранить данные</button>
-              </form>
-
-              <div className={styles.rightFields}>
-                <div className={styles.formGroup}>
-                  <label>Старый Пароль</label>
-                  <input type="password" value={oldPassword} onChange={(e) => setOldPassword(e.target.value)} />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Новый пароль</label>
-                  <input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Новый пароль" />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Повторите пароль</label>
-                  <input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Повторите пароль" />
-                </div>
-              </div>
-            </div>
-            <button className={styles.submitBtn} onClick={handleChangePassword}>Сменить пароль</button>
+      {tab === 2 ? (
+        <>
+          <p role="status">{message}</p>
+          <div className="split">
+            <form onSubmit={save} className="box stack">
+              <h3>Личные данные</h3>
+              <label>
+                Имя
+                <input
+                  name="login"
+                  maxLength={80}
+                  defaultValue={user.login}
+                  required
+                />
+              </label>
+              <label>
+                Почта
+                <input
+                  type="email"
+                  name="email"
+                  defaultValue={user.email}
+                  required
+                />
+              </label>
+              <button className="btn">Сохранить</button>
+            </form>
+            <form onSubmit={save} className="box stack">
+              <h3>Пароль</h3>
+              {['old', 'new', 'repeat'].map((n, i) => (
+                <label key={n}>
+                  {['Текущий пароль', 'Новый пароль', 'Повторите пароль'][i]}
+                  <input name={n} type="password" minLength={8} required />
+                </label>
+              ))}
+              <button className="btn">Сменить пароль</button>
+            </form>
           </div>
-        )}
-      </div>
+        </>
+      ) : error ? (
+        <Notice error={error} retry={retry} />
+      ) : !data ? (
+        <p>Загружаем поездки…</p>
+      ) : (
+        <Orders data={data} archive={tab === 1} />
+      )}
     </div>
   );
-};
-
-export default Profile;
+}
+function Orders({ data, archive }: { data: Booking[]; archive: boolean }) {
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+  const days = (o: Booking) =>
+    Math.round(
+      (new Date(o.booking_date + 'T00:00:00').getTime() - now.getTime()) /
+        86400000,
+    );
+  const rows = data.filter(
+    (o) =>
+      (days(o) < 0 || ['rejected', 'cancelled'].includes(o.status)) === archive,
+  );
+  if (!rows.length)
+    return (
+      <div className="empty">
+        <I n="peak" s={48} />
+        <h3>
+          {archive ? 'История пока пуста' : 'Запланируйте первую поездку'}
+        </h3>
+        <Link to="/catalog" className="btn">
+          Выбрать тур
+        </Link>
+      </div>
+    );
+  return (
+    <div className="stack">
+      {rows.map((o) => (
+        <Link
+          className="box row order"
+          to={'/profile/bookings/' + o.id}
+          key={o.id}
+        >
+          <div>
+            <h3>{o.tour_title}</h3>
+            <p>
+              {dateText(o.booking_date)} · {o.people_count} чел.
+            </p>
+          </div>
+          <div>
+            <span className={'tag ' + o.status}>{status[o.status]}</span>
+            {!archive && o.status === 'approved' && (
+              <p>До поездки · {days(o)} дн.</p>
+            )}
+          </div>
+          <strong>{money(o.total_price)}</strong>
+          <I n="arrow" />
+        </Link>
+      ))}
+    </div>
+  );
+}
