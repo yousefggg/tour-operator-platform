@@ -1,7 +1,5 @@
-import React from 'react';
-import { Link } from 'react-router-dom'; // Импортируем Link для переходов без перезагрузки
-import styles from './TourCard.module.css';
-
+import { Link } from 'react-router-dom';
+import { I, Like, money, picture, fallback } from '../ui';
 export interface Tour {
   id: string;
   title: string;
@@ -12,35 +10,39 @@ export interface Tour {
   image_url: string;
   description?: string;
   includes?: string;
+  capacity?: number;
 }
-
-interface TourCardProps {
-  tour: Tour;
-}
-
-const TourCard: React.FC<TourCardProps> = ({ tour }) => {
-  const formattedPrice = new Intl.NumberFormat('ru-RU').format(tour.price);
-
+export default function TourCard({ tour: t }: { tour: Tour }) {
   return (
-    <Link to={`/catalog/${tour.id}`} className={styles.cardLink}>
-      <div className={styles.tourCard}>
-        <div className={styles.imageWrapper}>
+    <article className="trip">
+      <Link to={'/catalog/' + t.id}>
+        <div className="frame">
           <img
-            src={tour.image_url || 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80'}
-            alt={tour.title}
-            className={styles.tourImage}
+            loading="lazy"
+            src={picture(t)}
+            data-index={t.title.length}
+            alt={t.title}
+            onError={fallback}
           />
-          <div className={styles.badge}>
-            <span>{tour.country}</span>
+          <span className="region">
+            <I n="pin" s={15} />
+            {t.country}
+          </span>
+        </div>
+        <div className="tripInfo">
+          <h3>{t.title}</h3>
+          <p>
+            {t.location} · {t.season}
+          </p>
+          <div className="row">
+            <strong>
+              {money(t.price)} <small>/ чел.</small>
+            </strong>
+            <I n="diagonal" />
           </div>
         </div>
-        <div className={styles.info}>
-          <h3 className={styles.tourName}>{tour.title}</h3>
-          <span className={styles.price}>{formattedPrice} ₽</span>
-        </div>
-      </div>
-    </Link>
+      </Link>
+      <Like id={t.id} />
+    </article>
   );
-};
-
-export default TourCard;
+}

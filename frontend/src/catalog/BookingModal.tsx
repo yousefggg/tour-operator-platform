@@ -1,177 +1,194 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import styles from './BookingModal.module.css';
-
-interface BookingModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  tourId: string;
-  tourTitle: string;
-  onSubmitBooking: (bookingData: any) => Promise<void>;
-}
-
-const BookingModal: React.FC<BookingModalProps> = ({ isOpen, onClose, tourId, tourTitle, onSubmitBooking }) => {
-  const navigate = useNavigate();
-
-  const [phone, setPhone] = useState('');
-  const [slots, setSlots] = useState('');
-  const [date, setDate] = useState('');
-  const [comment, setComment] = useState('');
-  const [healthInfo, setHealthInfo] = useState('');
-  const [paymentMethod, setPaymentMethod] = useState('');
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  if (!isOpen) return null;
-
-  const handleSubmit = async (e: React.FormEvent) => {
+import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Tour } from './TourCard';
+import { Layer, I, Notice, dateText, money, payment } from '../ui';
+import { tourService } from '../tourService';
+export default function BookingModal({
+  tour,
+  close,
+}: {
+  tour: Tour;
+  close: () => void;
+}) {
+  const [step, go] = useState(1),
+    [busy, wait] = useState(false),
+    [error, fail] = useState(''),
+    [id, done] = useState('');
+  const [data, set] = useState({
+    tour_id: tour.id,
+    phone: '',
+    slots: 1,
+    date: '',
+    comment: '',
+    health_info: '',
+    payment_method: 'card',
+  });
+  const key = useRef(crypto.randomUUID());
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-
-    if (!date) {
-      setError('Пожалуйста, выберите дату');
+    if (busy) return;
+    if (step === 2 && data.phone.replace(/\D/g, '').length < 7) {
+      fail('Проверьте номер телефона');
       return;
     }
-
-    if (!paymentMethod) {
-      setError('Пожалуйста, выберите способ оплаты');
+    fail('');
+    if (step < 3) {
+      go(step + 1);
       return;
     }
-
+    wait(true);
+    fail('');
     try {
-      setIsSubmitting(true);
-      setError(null);
-
-      const bookingData = {
-        tour_id: tourId,
-        phone,
-        slots: Number(slots),
-        date,
-        comment,
-        health_info: healthInfo,
-        payment_method: paymentMethod
-      };
-
-      await onSubmitBooking(bookingData);
-      setIsSuccess(true);
-    } catch (err: any) {
-      setError(err.message || 'Ошибка при отправке заявки');
+      const b = await tourService.createBooking(data, key.current);
+      done(b.id);
+    } catch (e: any) {
+      fail(e.message);
     } finally {
-      setIsSubmitting(false);
+      wait(false);
     }
-  };
-
-  const handleGoToProfile = () => {
-    onClose();
-    navigate('/profile');
-  };
-
-  const handleClose = () => {
-    setPhone('');
-    setSlots('');
-    setDate('');
-    setComment('');
-    setHealthInfo('');
-    setPaymentMethod('');
-    setIsSuccess(false);
-    setError(null);
-    onClose();
-  };
-
+  }
   return (
-    <div className={styles.overlay} onClick={handleClose}>
-      <div className={styles.modalCard} onClick={(e) => e.stopPropagation()}>
-
-        {!isSuccess ? (
-          <>
-            <h2 className={styles.modalTitle}>Бронирование тура</h2>
-            <p className={styles.tourSubtitle}>{tourTitle}</p>
-
-            {error && <div className={styles.errorBanner}>{error}</div>}
-
-            <form onSubmit={handleSubmit} className={styles.form}>
-              <input
-                type="tel"
-                placeholder="Введите номер телефона"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                required
-              />
-
-              <input
-                type="number"
-                placeholder="Укажите количество человек"
-                value={slots}
-                onChange={(e) => setSlots(e.target.value)}
-                min="1"
-                required
-              />
-
-              <div className={styles.dateInputContainer}>
+    <Layer
+      title="Бронирование"
+      close={() => {
+        if (!busy) close();
+      }}
+    >
+      {id ? (
+        <>
+          <h2>Заявка отправлена</h2>
+          <p>Статус можно проверить в профиле.</p>
+          <Link className="btn" to={'/profile/bookings/' + id}>
+            Моя заявка <I n="arrow" />
+          </Link>
+        </>
+      ) : (
+        <form className="stack" onSubmit={submit}>
+          <small>БРОНИРОВАНИЕ · {step} / 3</small>
+          <h2>{tour.title}</h2>
+          {step === 1 ? (
+            <>
+              <label>
+                Дата поездки
                 <input
+                  required
                   type="date"
-                  value={date}
-                  onChange={(e) => setDate(e.target.value)}
-                  required
+                  min={today.toISOString().slice(0, 10)}
+                  value={data.date}
+                  onChange={(e) => set({ ...data, date: e.target.value })}
                 />
-              </div>
-
-              <input
-                type="text"
-                placeholder="Укажите свои пожелания"
-                value={comment}
-                onChange={(e) => setComment(e.target.value)}
-              />
-
-              <input
-                type="text"
-                placeholder="Укажите информацию о травмах и противопоказаниях"
-                value={healthInfo}
-                onChange={(e) => setHealthInfo(e.target.value)}
-              />
-
-              <div className={styles.selectContainer}>
-                <select
-                  value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
+              </label>
+              <label>
+                Участники
+                <input
+                  type="number"
+                  min={1}
                   required
+                  max={tour.capacity || 1000}
+                  value={data.slots || ''}
+                  onChange={(e) => set({ ...data, slots: +e.target.value })}
+                />
+              </label>
+            </>
+          ) : step === 2 ? (
+            <>
+              <label>
+                Телефон
+                <input
+                  type="tel"
+                  required
+                  minLength={7}
+                  maxLength={40}
+                  value={data.phone}
+                  onChange={(e) => set({ ...data, phone: e.target.value })}
+                />
+              </label>
+              <label>
+                Пожелания
+                <textarea
+                  maxLength={500}
+                  value={data.comment}
+                  onChange={(e) => set({ ...data, comment: e.target.value })}
+                />
+              </label>
+              <details>
+                <summary>
+                  Дополнительно для гида <I n="plus" />
+                </summary>
+                <label>
+                  Ограничения по нагрузке (необязательно)
+                  <textarea
+                    maxLength={500}
+                    value={data.health_info}
+                    onChange={(e) =>
+                      set({ ...data, health_info: e.target.value })
+                    }
+                  />
+                </label>
+              </details>
+              <label>
+                Способ оплаты
+                <select
+                  value={data.payment_method}
+                  onChange={(e) =>
+                    set({ ...data, payment_method: e.target.value })
+                  }
                 >
-                  <option value="" disabled hidden>Выберите способ оплаты</option>
-                  <option value="card">Банковская карта</option>
-                  <option value="online">СБП</option>
-                  <option value="cash">Наличными в офисе</option>
+                  {Object.entries(payment).map(([v, n]) => (
+                    <option key={v} value={v}>
+                      {n}
+                    </option>
+                  ))}
                 </select>
-              </div>
-
-              <button type="submit" className={styles.submitBtn} disabled={isSubmitting}>
-                <span>{isSubmitting ? 'Отправка...' : 'Оставить Заявку'}</span>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-                </svg>
+              </label>
+            </>
+          ) : (
+            <>
+              <h3>Проверьте заявку</h3>
+              <p>
+                {dateText(data.date)} · {data.slots} чел.
+                <br />
+                {data.phone}
+                <br />
+                {payment[data.payment_method]}
+              </p>
+              <small>Сейчас деньги не списываются.</small>
+            </>
+          )}
+          <div className="row total">
+            <span>Итого</span>
+            <strong>{money(tour.price * data.slots)}</strong>
+          </div>
+          {error && <Notice error={error} />}
+          <div className="row">
+            {step > 1 && (
+              <button
+                type="button"
+                className="round"
+                disabled={busy}
+                aria-label="Назад"
+                onClick={() => {
+                  key.current = crypto.randomUUID();
+                  fail('');
+                  go(step - 1);
+                }}
+              >
+                <I n="back" />
               </button>
-            </form>
-          </>
-        ) : (
-          <div className={styles.successContainer}>
-            <h2 className={styles.modalTitle}>Бронирование тура</h2>
-            <p className={styles.tourSubtitle}>{tourTitle}</p>
-
-            <p className={styles.successText}>
-              Поздравляю, вы успешно оставили заявку на данный тур, в ближайшее время с вами свяжется наш оператор для оплаты и уточнения всех деталей
-            </p>
-
-            <button onClick={handleGoToProfile} className={styles.submitBtn}>
-              <span>Перейти в Профиль</span>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M14 5l7 7m0 0l-7 7m7-7H3"/>
-              </svg>
+            )}
+            <button className="btn" disabled={busy}>
+              {busy
+                ? 'Отправляем…'
+                : step === 3
+                  ? 'Отправить заявку'
+                  : 'Продолжить'}
+              <I n="arrow" />
             </button>
           </div>
-        )}
-      </div>
-    </div>
+        </form>
+      )}
+    </Layer>
   );
-};
-
-export default BookingModal;
+}
