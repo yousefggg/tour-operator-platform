@@ -24,25 +24,28 @@ export const tourService = {
 
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.message || 'Не удалось загрузить туры с сервера');
+      throw new Error(
+        errorData.message || 'Не удалось загрузить туры с сервера',
+      );
     }
 
     return response.json();
   },
 
   async getTourById(id: string): Promise<Tour> {
-
     const response = await apiFetch(`${GATEWAY_URL}/tours/${id}`);
     if (!response.ok) {
       throw new Error('Не удалось загрузить информацию о туре');
     }
     return response.json();
   },
-  async createBooking(data: CreateBookingInput): Promise<any> {
+  async createBooking(data: CreateBookingInput, key: string): Promise<any> {
     const token = localStorage.getItem('token');
 
     if (!token) {
-      throw new Error('Для бронирования тура необходимо авторизоваться в системе');
+      throw new Error(
+        'Для бронирования тура необходимо авторизоваться в системе',
+      );
     }
 
     const requestBody = {
@@ -52,37 +55,28 @@ export const tourService = {
       booking_date: data.date,
       notes: data.comment,
       medical_info: data.health_info,
-      payment_method: data.payment_method
+      payment_method: data.payment_method,
     };
 
     const response = await apiFetch(`${GATEWAY_URL}/bookings`, {
       method: 'POST',
       headers: {
-        'Idempotency-Key': crypto.randomUUID(),
+        'Idempotency-Key': key,
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
+        Authorization: `Bearer ${token}`,
       },
       body: JSON.stringify(requestBody),
     });
 
-    if (response.status === 401) {
-      const errorText = await response.text();
-      console.error("401 Unauthorized:", errorText);
-      throw new Error('Сессия истекла или токен невалиден. Попробуйте войти заново.');
-    }
-
-    if (!response.ok) {
-      const errorText = await response.text();
-      console.error("Server error:", errorText);
-      throw new Error(`Ошибка ${response.status}: ${errorText || 'Не удалось оформить бронирование'}`);
-    }
-
-    const contentType = response.headers.get('content-type');
-    if (contentType && contentType.includes('application/json')) {
-      return response.json();
-    }
-},
-async getUserBookings(): Promise<any[]> {
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok)
+      throw new Error(
+        result.message ||
+          'Ошибка при отправке заявки. Проверьте раздел бронирований.',
+      );
+    return result;
+  },
+  async getUserBookings(): Promise<any[]> {
     const token = localStorage.getItem('token');
 
     if (!token) {
@@ -93,8 +87,8 @@ async getUserBookings(): Promise<any[]> {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
 
     if (!response.ok) {
@@ -102,8 +96,8 @@ async getUserBookings(): Promise<any[]> {
     }
 
     return response.json();
-},
-async getBookingById(id: string): Promise<any> {
+  },
+  async getBookingById(id: string): Promise<any> {
     const token = localStorage.getItem('token');
 
     if (!token) {
@@ -114,8 +108,8 @@ async getBookingById(id: string): Promise<any> {
       method: 'GET',
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      }
+        Authorization: `Bearer ${token}`,
+      },
     });
 
     if (!response.ok) {
@@ -123,5 +117,5 @@ async getBookingById(id: string): Promise<any> {
     }
 
     return response.json();
-}
+  },
 };
