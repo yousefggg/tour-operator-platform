@@ -1,6 +1,7 @@
 """Run against an isolated Compose installation."""
 import json
 import os
+import subprocess
 import time
 import uuid
 from datetime import date, timedelta
@@ -25,15 +26,19 @@ def call(path, body=None, token=None, key=None, expected=200, method=None):
         if exc.code != expected:
             raise
 
-for _ in range(90):
+last_error = None
+for _ in range(60):
     try:
         assert call("/tours")
         call("/auth/login", {"email":"missing@example.test","password":"guest"},expected=401)
+        call("/bookings",token="invalid",expected=401)
+        call("/chat/admin/conversations",token="invalid",expected=401)
         break
-    except (URLError, TimeoutError):
+    except (URLError, TimeoutError, ConnectionError) as error:
+        last_error = error
         time.sleep(3)
 else:
-    raise RuntimeError("Services did not start")
+    raise RuntimeError("Services did not start") from last_error
 
 account = dict(email=f"{uuid.uuid4()}@example.test", login="guest", password=str(uuid.uuid4()), role="admin")
 call("/auth/register",account)
@@ -59,3 +64,25 @@ assert call("/bookings/"+again["id"]+"/reject",{},admin)["status"] == "rejected"
 call("/tours/"+tour["id"],token=admin,method="DELETE")
 call("/tours/"+tour["id"],expected=404)
 print("Account, permissions, inventory, retries and booking transitions passed")
+
+subprocess.run(["node","-e",r"""
+const socket = new WebSocket('ws://127.0.0.1:3000/api/v1/chat/ws');
+socket.onopen = () => socket.send(JSON.stringify({token:process.env.CHAT_SESSION}));
+socket.onerror = () => process.exit(1);
+socket.onclose = () => process.exit(1);
+socket.onmessage = ({data}) => {
+    const message = JSON.parse(data);
+    if (Array.isArray(message)) socket.send(JSON.stringify({text:'hello'}));
+    else process.exit(message.Text==='hello' && message.SenderRole==='user' ? 0 : 1);
+};
+"""], check=True, timeout=20, env={**os.environ,"CHAT_SESSION":user})
+rooms = call("/chat/admin/conversations",token=admin)
+assert any(call("/chat/admin/conversations/"+r["ID"],token=admin)[-1]["Text"]=="hello" for r in rooms if r["Login"]=="guest")
+for _ in range(30):
+    with urlopen("http://127.0.0.1:8025/api/v1/messages",timeout=4) as inbox:
+        if json.load(inbox)["total"] >= 5:
+            break
+    time.sleep(2)
+else:
+    raise RuntimeError("Missing Kafka or SMTP deliveries")
+print("WebSocket, support history and notifications passed")
