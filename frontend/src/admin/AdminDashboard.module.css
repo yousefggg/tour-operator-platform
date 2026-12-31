@@ -1,0 +1,123 @@
+.adminContainer {
+  display: flex;
+  flex-direction: column;
+  min-height: 80vh;
+  background-color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* ШАПКА АДМИНА */
+.adminHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #000000;
+  text-transform: uppercase;
+}
+
+.navigation {
+  display: flex;
+  gap: 15px;
+}
+
+.navBtn {
+  padding: 10px 30px;
+  border: 1px solid #a0a0a0;
+  background: transparent;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.navBtn:hover {
+  background-color: #f5f5f5;
+  border-color: #333;
+}
+
+.activeNavBtn {
+  background-color: #f5f5f5;
+  border-color: #000000;
+  font-weight: 600;
+}
+
+.logoutBtn {
+  padding: 10px 25px;
+  background-color: #008be2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.logoutBtn:hover {
+  background-color: #0077c5;
+}
+
+/* РАБОЧАЯ ОБЛАСТЬ */
+.contentArea {
+  flex: 1;
+  padding: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+/* БАННЕР С ГОРОЙ (ТОЧНЫЕ РАЗМЕРЫ МАКЕТА) */
+.mainBanner {
+  width: 1500px;
+  height: 780px;
+  border-radius: 40px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  /* Убираем align-items: center, так как положение текста теперь контролируется через top */
+  align-items: flex-start;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ТЕКСТ НА БАННЕРЕ */
+.bannerTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700; /* Bold */
+  font-size: 48px;
+  color: #ffffff;
+  text-align: center;
+  letter-spacing: 0.5px;
+  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+  padding: 0 20px;
+
+  /* Позиционирование: ровно 200px от верхней границы изображения */
+  position: absolute;
+  top: 200px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+}
+/* СТИЛИ ДЛЯ БУДУЩИХ СЕКЦИЙ КАТАЛОГА И ПОДДЕРЖКИ */
+.sectionWrapper {
+  width: 100%;
+  max-width: 1200px;
+  background: #ffffff;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

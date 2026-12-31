@@ -1,0 +1,212 @@
+.catalogContainer {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* КНОПКА ДОБАВИТЬ ТУР (ПОКА ПРОСТО ВИЗУАЛ) */
+.addTourBtn {
+  background-color: #2b3139;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 30px;
+  transition: opacity 0.2s;
+}
+
+.addTourBtn:hover {
+  opacity: 0.9;
+}
+/* СПИСОК КАРТОЧЕК */
+.tourList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px; /* Немного уменьшили расстояние между карточками */
+}
+
+.tourCard {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #7c7c7c;
+  border-radius: 16px; /* Сделали скругление карточки аккуратнее (было 25px) */
+  padding: 16px 30px; /* Уменьшили вертикальные отступы с 25px до 16px */
+  background-color: #ffffff;
+}
+
+/* ЛЕВАЯ ЧАСТЬ КАРТОЧКИ: ИНФО */
+.tourInfoLeft {
+  display: flex;
+  align-items: center; /* Выровняли по центру для большей аккуратности */
+  gap: 20px;
+}
+
+.tourIndex {
+  font-size: 20px; /* Уменьшили размер с 32px до 20px */
+  font-weight: 600;
+  color: #7c7c7c;
+}
+
+.tourMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tourTitle {
+  font-size: 22px; /* Уменьшили размер названия с 32px до 22px */
+  font-weight: 600;
+  color: #000000;
+  margin: 0;
+}
+
+/* РЯД С ТЕГАМИ И ДАННЫМИ */
+.tagRow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 14px; /* Уменьшили размер шрифта тегов с 16px до 14px */
+  color: #666666;
+}
+
+.tagDivider {
+  color: #dddddd;
+}
+
+/* ПРАВАЯ ЧАСТЬ КАРТОЧКИ: ID И КНОПКА */
+.tourInfoRight {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.tourId {
+  font-size: 18px; /* Уменьшили размер ID с 32px до 18px */
+  font-weight: 500;
+  color: #444444;
+  white-space: nowrap;
+}
+
+/* МИНИАТЮРНАЯ КНОПКА РЕДАКТИРОВАНИЯ */
+.editBtn {
+  background-color: #2b3139;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px; /* Сделали скругление аккуратнее (было 12px) */
+  padding: 10px 24px; /* Уменьшили padding (было 16px 40px) */
+  font-size: 14px; /* Уменьшили шрифт с 16px до 14px */
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.editBtn:hover {
+  background-color: #1e2227;
+}
+/* ФОРМА РЕДАКТИРОВАНИЯ (ВИД СТРАНИЦЫ) */
+.formContainer {
+  width: 100%;
+  border: 1px solid #7c7c7c;
+  border-radius: 40px;
+  padding: 50px;
+  background-color: #ffffff;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.formTitle {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  color: #000;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Две колонки */
+  gap: 60px;
+}
+
+.formColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inputGroup label {
+  font-size: 24px;
+  font-weight: 600;
+  color: #000000;
+}
+
+.formInput {
+  width: 100%;
+  border: 1px solid #7c7c7c;
+  border-radius: 15px;
+  padding: 18px 20px;
+  font-size: 18px;
+  font-family: 'Montserrat', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.formInput:focus {
+  border-color: #2b3139;
+}
+
+.formTextarea {
+  width: 100%;
+  border: 1px solid #7c7c7c;
+  border-radius: 15px;
+  padding: 18px 20px;
+  font-size: 16px;
+  font-family: 'Montserrat', sans-serif;
+  resize: none;
+  outline: none;
+}
+
+/* КНОПКИ ВНИЗУ */
+.actionsRow {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 50px;
+}
+
+.saveBtn {
+  background-color: #2b3139;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 60px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cancelBtn {
+  background-color: transparent;
+  color: #2b3139;
+  border: 1px solid #2b3139;
+  border-radius: 12px;
+  padding: 16px 40px;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
