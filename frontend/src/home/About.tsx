@@ -1,51 +1,60 @@
-import React from 'react';
-import styles from './About.module.css';
-import vector1 from '../assets/VectorForBackroud.png';
-import vector2 from '../assets/VectorForBackround.png';
-
-const About: React.FC = () => {
-  const infoCards = [
-    {
-      title: "Опыт",
-      text: "EverRidge — 25 сертифицированных гидов с 15+ годами опыта. 200+ восхождений на Эльбрус, Альпы и Фудзияму для всех уровней."
-    },
-    {
-      title: "Ценности",
-      text: "Безопасность: снаряжение, трекеры, страховка. Экология: Leave No Trace, чистые горы. Индивидуальность: группы до 8 человек."
-    },
-    {
-      title: "Сертификаты",
-      text: "FMGA-инструкторы, 98% успеха на Эльбрусе в 2025 Награда Лучший туроператор Кавказа"
-    },
-    {
-      title: "Команда",
-      text: "Основатели — мастера спорта по альпинизму: Иван Козлов (Эльбрус-рекордсмен) и Анна Смирнова (Альпы-эксперт). Гиды из России, Европы, Азии — ваш надёжный путь к вершинам"
-    }
-  ];
-
+import { I } from '../ui';
+export default function About() {
   return (
-    <section className={styles.about}>
-      <img src={vector2} alt="" className={styles.vectorLeft} />
-      <img src={vector1} alt="" className={styles.vectorRight} />
-
-      <div className={styles.container}>
-        <div className={styles.centerCircle}>
-          <h2 className={styles.centerTitle}>
-            Почему <br /> выбирают Нас
-          </h2>
+    <div className="wrap section">
+      <section id="about">
+        <h2>С вами на каждом этапе</h2>
+        <div className="perks">
+          {['Выбор маршрута', 'Сопровождение гида', 'Поддержка в чате'].map(
+            (x, i) => (
+              <div key={x}>
+                <I n={['globe', 'peak', 'chat'][i]} s={32} />
+                <h3>{x}</h3>
+                <p>
+                  {
+                    [
+                      'В EverRidge можно сравнить направления по сезону и цене, а любимые туры сохранить на потом.',
+                      'В карточке тура мы указываем, что входит в стоимость. Уточните детали подготовки до поездки.',
+                      'Обсудите с оператором даты и состав группы. История переписки сохранится в вашем аккаунте.',
+                    ][i]
+                  }
+                </p>
+              </div>
+            ),
+          )}
         </div>
-
-        <div className={styles.grid}>
-          {infoCards.map((card, index) => (
-            <div key={index} className={styles.card}>
-              <h3 className={styles.cardTitle}>{card.title}</h3>
-              <p className={styles.cardText}>{card.text}</p>
-            </div>
+      </section>
+      <section id="faq" className="faq">
+        <h2>Частые вопросы</h2>
+        <div>
+          {[
+            [
+              'Как забронировать тур?',
+              'Войдите в аккаунт, откройте тур и заполните заявку. Оператор проверит её, а статус появится в профиле.',
+            ],
+            [
+              'Когда появится билет?',
+              'После подтверждения оператором откройте нужную бронь в профиле. Там будет электронный билет.',
+            ],
+            [
+              'Можно ли отменить заявку?',
+              'Откройте заявку в профиле и выберите «Отменить бронь». Для смены даты свяжитесь с поддержкой.',
+            ],
+            [
+              'Как связаться с гидом?',
+              'Войдите и нажмите на значок чата. Оператор поможет связаться с командой тура.',
+            ],
+          ].map(([q, a]) => (
+            <details key={q}>
+              <summary>
+                {q}
+                <I n="plus" />
+              </summary>
+              <p>{a}</p>
+            </details>
           ))}
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
-};
-
-export default About;
+}

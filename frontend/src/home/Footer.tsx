@@ -1,13 +1,15 @@
-import styles from "./Footer.module.css";
-
-const Footer = () => {
+import { Link } from 'react-router-dom';
+import { Brand } from '../ui';
+export default function Footer() {
   return (
-    <footer className={styles.footer}>
-      <div className={styles.container}>
-        © 2026 EAR Туры по горам. Все права защищены.
+    <footer>
+      <div className="wrap row">
+        <Brand />
+        <Link to="/catalog">Каталог</Link>
+        <Link to="/#map">Карта туров</Link>
+        <Link to="/#faq">Помощь</Link>
+        <small>© {new Date().getFullYear()} EverRidge</small>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

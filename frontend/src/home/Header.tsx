@@ -1,89 +1,81 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import styles from './Header.module.css';
-import logo from '../assets/logo.svg';
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useAuth } from '../AuthContext';
-
-const Header: React.FC = () => {
-  const { isAuthenticated, setIsModalOpen, logout } = useAuth();
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-
-  const handleProtectedClick = (e: React.MouseEvent) => {
-    if (!isAuthenticated) {
-      e.preventDefault();
-      setIsModalOpen(true);
-      setIsMenuOpen(false);
-    }
-  };
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
+import { Brand, I, useLikes } from '../ui';
+export default function Header() {
+  const { isAuthenticated, user, setIsModalOpen, logout } = useAuth();
+  const [open, menu] = useState(false),
+    loc = useLocation(),
+    { ids } = useLikes();
+  const home = loc.pathname === '/';
+  useEffect(() => {
+    menu(false);
+    if (loc.hash) document.getElementById(loc.hash.slice(1))?.scrollIntoView();
+    else window.scrollTo(0, 0);
+  }, [loc.pathname, loc.hash]);
   return (
-    <header className={styles.header}>
-      <div className={styles.left}>
-        <div className={styles.logoWrapper}>
-          <img src={logo} alt="logo" className={styles.logo} />
-        </div>
-        <span className={styles.title}>Туры по горам</span>
-      </div>
-
-      <button
-        className={`${styles.burger} ${isMenuOpen ? styles.burgerActive : ''}`}
-        onClick={toggleMenu}
-        aria-label="Menu"
-      >
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-
-      <div className={`${styles.menuContainer} ${isMenuOpen ? styles.menuOpen : ''}`}>
-        <nav className={styles.nav}>
-          <Link to="/catalog" className={styles.link} onClick={closeMenu}>Каталог</Link>
-          <Link
-            to="/profile"
-            className={styles.link}
-            onClick={handleProtectedClick}
-          >
-            Профиль
-          </Link>
-          <Link to="/" className={styles.link} onClick={closeMenu}>О нас</Link>
-        </nav>
-
-        <div className={styles.actions}>
-          <Link
-            to="/help"
-            className={styles.helpBtn}
-            onClick={(e) => { handleProtectedClick(e); closeMenu(); }}
-          >
-            Помощь
-          </Link>
-
+    <header
+      className={
+        'top ' + (home ? 'transparent ' : '') + (open ? 'expanded' : '')
+      }
+    >
+      <div className="wrap row">
+        <Brand />
+        <nav>
+          <NavLink to="/catalog">Каталог</NavLink>
+          <Link to="/#map">Карта туров</Link>
+          <Link to="/#about">О нас</Link>
           {isAuthenticated ? (
+            <Link to="/help">Поддержка</Link>
+          ) : (
+            <Link to="/#faq">Вопросы</Link>
+          )}
+          {user && localStorage.user_role === 'admin' && (
+            <Link to="/admin/dashboard">Управление</Link>
+          )}
+          {isAuthenticated && (
             <button
-              className={`${styles.loginBtn} ${styles.loginBtnDark}`}
-              onClick={() => { logout(); closeMenu(); }}
+              onClick={() => {
+                logout();
+                menu(false);
+              }}
             >
               Выйти
             </button>
+          )}
+        </nav>
+        <div className="row tools">
+          <Link className="saved" aria-label="Избранное" to="/catalog?saved=1">
+            <I n="heart" s={23} />
+            {ids.length > 0 && <b>{ids.length}</b>}
+          </Link>
+          {isAuthenticated ? (
+            <Link className="login" to="/profile">
+              <I n="person" s={17} />
+              Профиль
+            </Link>
           ) : (
             <button
-              className={styles.loginBtn}
-              onClick={() => { setIsModalOpen(true); closeMenu(); }}
+              className="login"
+              onClick={() => {
+                menu(false);
+                setIsModalOpen(true);
+              }}
             >
+              <I n="person" s={17} />
               Войти
             </button>
           )}
+          <button
+            aria-expanded={open}
+            aria-label="Меню"
+            className="burger"
+            onClick={() => menu(!open)}
+          >
+            <I n={open ? 'close' : 'menu'} />
+          </button>
         </div>
       </div>
     </header>
   );
-};
-
-export default Header;
+}
