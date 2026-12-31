@@ -1,0 +1,33 @@
+name: Mountain integration
+on:
+  push:
+    branches: [main]
+    paths: ['src/**','gateway/**','frontend/**','pom.xml','Dockerfile','compose.yaml','init.sql','smoke.py','.github/workflows/mountain.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mountain-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure disposable local services
+        run: |
+          for name in POSTGRES_PASSWORD JWT_SECRET INTERNAL_SECRET ADMIN_PASSWORD; do
+            echo "$name=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
+          done
+          echo "ADMIN_EMAIL=admin@example.test" >> "$GITHUB_ENV"
+      - name: Build with unit tests and start
+        run: |
+          docker compose build users gateway frontend
+          docker compose up -d --no-build
+      - name: Verify the public HTTP contract
+        run: python3 smoke.py
+      - if: failure()
+        run: docker compose logs --tail=80 users tours bookings chat notifications gateway frontend
+      - if: always()
+        run: docker compose down -v
