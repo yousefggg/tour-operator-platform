@@ -1,0 +1,30 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #fff;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+a {
+  text-decoration: none;
+}
+/* Подключаем шрифт, который превращает буквенные коды флагов Windows в полноценные мобильные эмодзи-флаги */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap');
+
+/* Принудительно заставляем класс с флагом использовать этот цветной шрифт */
+.smartphone-flag {
+  font-family: 'Noto Color Emoji', 'Twemoji', -apple-system, sans-serif !important;
+}
