@@ -1,4 +1,4 @@
-# EAR · Клиент
+# EverRidge · Клиент
 
 React, TypeScript, React Router и CSS Modules. Полный запуск описан в [корневом README](../README.md).
 
