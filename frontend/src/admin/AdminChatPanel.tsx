@@ -5,6 +5,7 @@ import styles from './AdminChatPanel.module.css';
 interface Conversation {
   ID: string;
   UserID: string;
+  Login?: string;
   AdminID: string;
   Status: string;
   UpdatedAt: string;
@@ -161,7 +162,7 @@ const AdminChatPanel: React.FC = () => {
               onClick={() => handleSelectConversation(conv.ID)}
             >
               <div className={styles.convTop}>
-                <span className={styles.userId}>User: {conv.UserID?.slice(0, 8)}...</span>
+                <span className={styles.userId}>{conv.Login || conv.UserID?.slice(0,8)}</span>
                 <span className={`${styles.status} ${conv.Status === 'open' ? styles.open : styles.closed}`}>
                   {getStatusText(conv.Status)}
                 </span>
@@ -178,7 +179,12 @@ const AdminChatPanel: React.FC = () => {
         ) : (
           <>
             <div className={styles.chatHeader}>
-              Диалог: {selectedConvId.slice(0, 8)}...
+              Диалог {selectedConvId.slice(0, 8)}
+              {conversations.some(c=>c.ID===selectedConvId && c.Status==='open') &&
+                <button onClick={async()=>{
+                  const res=await apiFetch(GATEWAY_URL+'/chat/admin/conversations/'+selectedConvId+'/close',{method:'POST'});
+                  if(res.ok){room.current=null;setSelectedConvId(null);setMessages([]);await loadConversations();}
+                }}>Закрыть диалог</button>}
             </div>
             <div className={styles.messages}>
               {messages.map(msg => {

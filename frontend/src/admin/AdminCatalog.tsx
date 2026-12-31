@@ -128,6 +128,12 @@ const AdminCatalog: React.FC = () => {
                   >
                     {loadingTourId === tour.id ? 'Загрузка...' : 'Отредактировать'}
                   </button>
+                  <button className={styles.editBtn} onClick={async()=>{
+                    if(!window.confirm('Скрыть тур из каталога? Существующие заявки сохранятся.')) return;
+                    const res=await apiFetch('/api/v1/tours/'+tour.id,{method:'DELETE'});
+                    if(res.ok) await fetchToursFromDB();
+                    else alert('Не удалось убрать тур из каталога');
+                  }}>В архив</button>
                 </div>
               </div>
             ))}
